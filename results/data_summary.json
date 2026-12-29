@@ -1,0 +1,74 @@
+{
+  "rows": 1209,
+  "states": 39,
+  "years": 31,
+  "first_year": 1970,
+  "last_year": 2000,
+  "duplicates": 0,
+  "balanced": true,
+  "checks_passed": 4,
+  "cleaning": [
+    {
+      "step": "Rows as downloaded",
+      "rows": 1209,
+      "changed": 0
+    },
+    {
+      "step": "Trim whitespace in state names",
+      "rows": 1209,
+      "changed": 0
+    },
+    {
+      "step": "Cast year from float to integer (drop fractional years)",
+      "rows": 1209,
+      "changed": 0
+    },
+    {
+      "step": "Keep 1970-2000",
+      "rows": 1209,
+      "changed": 0
+    },
+    {
+      "step": "Drop repeated state-year rows",
+      "rows": 1209,
+      "changed": 0
+    },
+    {
+      "step": "Blank covariate values outside their plausible range",
+      "rows": 1209,
+      "changed": 1,
+      "detail": "Vermont 1997 beer=2.5"
+    },
+    {
+      "step": "Add treated and post flags",
+      "rows": 1209,
+      "changed": 0
+    }
+  ],
+  "coverage": {
+    "lnincome": {
+      "missing": 195,
+      "missing_share": 0.16129032258064516,
+      "first_full_year": 1972,
+      "last_full_year": 1997
+    },
+    "beer": {
+      "missing": 664,
+      "missing_share": 0.5492142266335814,
+      "first_full_year": 1984,
+      "last_full_year": 1996
+    },
+    "age15to24": {
+      "missing": 390,
+      "missing_share": 0.3225806451612903,
+      "first_full_year": 1970,
+      "last_full_year": 1990
+    },
+    "retprice": {
+      "missing": 0,
+      "missing_share": 0.0,
+      "first_full_year": 1970,
+      "last_full_year": 2000
+    }
+  }
+}
