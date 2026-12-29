@@ -1,0 +1,53 @@
+# Paths and parameters for the Proposition 99 causal impact study. Paths are relative to the repo root.
+data:
+  url: https://raw.githubusercontent.com/OscarEngelbrektson/SyntheticControlMethods/master/examples/datasets/smoking_data.csv
+  csv: data/smoking_data.csv
+  panel: data/panel.csv
+  min_csv_bytes: 40000
+
+paths:
+  results: results
+  docs: docs
+
+study:
+  treated: California
+  treatment_year: 1989        # the 25-cent tax took effect in January 1989, so 1989 is the first treated year
+  first_year: 1970
+  last_year: 2000
+  periods: [[1989, 1992], [1993, 1996], [1997, 2000]]
+
+validation:
+  n_states: 39
+  ranges:                      # hard limits; a value outside stops the run
+    cigsale: [20, 400]         # packs per person per year
+    retprice: [20, 500]        # cents per pack
+    lnincome: [8, 12]          # log of personal income per person
+    beer: [5, 60]              # gallons per person per year
+    age15to24: [0.10, 0.30]    # share of the population aged 15 to 24
+
+did:
+  reference_year: 1988         # event-study gaps are measured against the last untreated year
+
+synth:
+  predictors:                  # covariate averages over these years (inclusive)
+    lnincome: [1980, 1988]
+    retprice: [1980, 1988]
+    age15to24: [1980, 1988]
+    beer: [1984, 1988]
+  outcome_lags: [1975, 1980, 1988]
+  v_starts: 8                  # random starts for the predictor-importance search, on top of 8 fixed ones
+  v_maxiter: 1000              # Nelder-Mead iterations per start (the answer is stable from about 600)
+  seed: 7
+  workers: 6                   # processes for the placebo runs
+  early:                       # settings for fits that must stop before 1989
+    holdout_first_year: 1981   # every method is fitted on 1970-1980 and scored on 1981-1988
+    in_time_placebo_year: 1980 # a fake start date nine years early
+    predictors:                # beer is not measured before 1984, so it is left out here
+      lnincome: [1972, 1980]
+      retprice: [1970, 1980]
+      age15to24: [1970, 1980]
+    outcome_lags: [1970, 1975]  # plus the last year before the cut
+  boot: 2000                   # bootstrap resamples of states for the hold-out comparison
+  rmspe_filters: [2, 5, 20]    # placebo states kept if their pre-period fit is within k x California's
+  band_filter: 5               # the filter used for the noise band on the headline number
+  leave_one_out_min_weight: 0.01

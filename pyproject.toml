@@ -1,0 +1,18 @@
+[project]
+name = "prop99"
+version = "1.0.0"
+description = "Causal impact of California's 1988 tobacco tax: difference-in-differences and synthetic control"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
