@@ -169,8 +169,7 @@ def plot_estimates(metrics: dict[str, Any], art: dict[str, Any], path: Path) -> 
             [hold[k]["ci"][1] - m for m, k in zip(means, keys, strict=True)]]
     ax.bar(labels, means, yerr=errs, capsize=4, color=[GREY, GREEN, GREEN, BLUE, BLUE])
     check = metrics["holdout"]["check_years"]
-    ax.set_title(f"Error predicting {check[0]}-{check[1]} from earlier years", loc="left", fontsize=11,
-                 fontweight="bold")
+    ax.set_title(f"Hold-out error, {check[0]}-{check[1]}", loc="left", fontsize=11, fontweight="bold")
     ax.set_ylabel(f"Mean RMSPE in packs, {metrics['holdout']['n_states']} states (95% CI)")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", alpha=0.25)

@@ -90,7 +90,9 @@ def synth_block(fit: SynthFit, placebos: dict[str, SynthFit], cfg: dict[str, Any
     kept = well_fitted(fit, placebos, synth_cfg["band_filter"])
     effect = float(fit.gap.loc[post].mean())
     weights = fit.weights[fit.weights >= 0.001].sort_values(ascending=False)
+    pre_fit = pd.Series({s: f.pre_rmspe for s, f in placebos.items()})
     return {
+        "worst_fitted": {s: float(v) for s, v in pre_fit.nlargest(3).items()},
         **effect_summary(fit.gap, fit.synthetic, post, study["periods"]),
         "pre_rmspe": fit.pre_rmspe, "post_rmspe": fit.post_rmspe,
         "weights": {s: float(w) for s, w in weights.items()},
@@ -166,6 +168,7 @@ def run_analysis(panel: pd.DataFrame, cfg: dict[str, Any],
     start = time.time()
     holdout = holdout_comparison(panel, wide, cfg, workers)
     per_state = holdout.pop("per_state")
+    holdout["worst_states"] = {s: float(v) for s, v in per_state["synth_cov"].nlargest(3).items()}
     metrics["holdout"] = holdout
     timings["holdout_comparison"] = time.time() - start
     metrics["timings_seconds"] = {k: round(v, 1) for k, v in timings.items()}
