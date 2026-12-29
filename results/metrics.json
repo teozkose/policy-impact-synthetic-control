@@ -404,8 +404,8 @@
   },
   "timings_seconds": {
     "did": 0.1,
-    "synthetic_control_and_placebos": 37.3,
-    "robustness": 8.4,
+    "synthetic_control_and_placebos": 37.1,
+    "robustness": 10.2,
     "holdout_comparison": 24.4
   },
   "data": {

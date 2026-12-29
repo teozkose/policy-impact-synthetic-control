@@ -185,7 +185,7 @@ make test       # tests on generated panels (no download)
 make lint
 ```
 
-`make all` takes about two minutes on a laptop; the estimates and placebo runs take 70 seconds of it. `run_all.sh` runs the same steps. All numbers in this file are filled in from `results/metrics.json` by `src/prop99/report.py`; parameters live in `config.yaml`.
+`make all` takes about two minutes on a laptop; the estimates and placebo runs take 72 seconds of it. `run_all.sh` runs the same steps. All numbers in this file are filled in from `results/metrics.json` by `src/prop99/report.py`; parameters live in `config.yaml`.
 
 ## Project structure
 
